@@ -6,7 +6,15 @@ function getComputerChoice() {
         case 1:
             return "paper";
         case 2:
-            return "scissors"
+            return "scissors";
     }
 }
 
+function getHumanChoice () {
+    choice = prompt("What will you play? Rock Paper Scissors");
+    return choice;
+    }
+
+
+let humanScore = 0;
+let computerScore =0;
