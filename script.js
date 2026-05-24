@@ -17,7 +17,7 @@ function getHumanChoice () {
 
 
 function displayScore(round, humanScore, computerScore) {
-    console.log(`Round ${round} | you: ${humanScore} | computer: ${computerScore}`);
+    console.log(`Round ${round} ⇢ you: ${humanScore} | computer: ${computerScore}`);
 }
 
 function playGame() {
@@ -29,15 +29,15 @@ function playGame() {
         let humanChoiceClean = humanChoice.toLowerCase();
 
         if (humanChoiceClean === computerChoice) {
-            console.log(`same choice: ${humanChoiceClean}`);
+            console.log(`👾 ${humanChoiceClean} vs ${computerChoice} : Draw`);
         } else if (((humanChoiceClean === "rock") && (computerChoice === "scissors")) ||
-                ((humanChoiceClean === "paper") && (computerChoice === "stone")) ||
+                ((humanChoiceClean === "paper") && (computerChoice === "rock")) ||
                 ((humanChoiceClean === "scissors") && (computerChoice === "paper")))   {
                     humanScore += 1;
-                    console.log(`${humanChoiceClean} vs ${computerChoice} -> You win this round!`);
+                    console.log(`🤩 ${humanChoiceClean} vs ${computerChoice} : You win this round!`);
         } else {
             computerScore += 1;
-            console.log(`${humanChoiceClean} vs ${computerChoice} -> You lost this round!`);
+            console.log(`😵‍💫 ${humanChoiceClean} vs ${computerChoice} : You lost this round!`);
         }
         displayScore(round, humanScore, computerScore);
         round += 1;  
@@ -49,13 +49,8 @@ function playGame() {
     round = playRound(round, getHumanChoice(), getComputerChoice());
     round = playRound(round, getHumanChoice(), getComputerChoice());
     round = playRound(round, getHumanChoice(), getComputerChoice());
-    (humanScore > computerScore) ? console.log(`congrats you won ${humanScore}-${computerScore}`) :
-    (computerScore > humanScore) ? console.log(`You loose ${humanScore}-${computerScore}`) :
-    console.log(`${humanScore} equality ${computerScore}`)
+    (humanScore > computerScore) ? console.log(`Final Score ${humanScore}-${computerScore} 🥳 You won`) :
+    (computerScore > humanScore) ? console.log(`Final Score ${humanScore}-${computerScore} 😱 The machine is stronger than you `) :
+    console.log(`Game over ${humanScore}-${computerScore} 🤪 equality`)
 }
 playGame()
-
-/* const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-playRound(humanSelection, computerSelection); */
